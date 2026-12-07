@@ -27,7 +27,7 @@
             </div>
             @* background-image, not <img> — the global `img { height: auto }` reset stops
                object-fit from filling the panel (background-size: cover renders identically). *@
-            <div class="mega-menu__visual" style="@(panel.ImageUrl is not null ? $"background-image:url('{panel.ImageUrl}')" : "")">
+            <div class="mega-menu__visual" style="@(panel.ImageUrl is not null ? $"background-image:url('{panel.ImageUrl}')" + (panel.ImageFocal is null ? "" : $";background-position:{panel.ImageFocal}") : "")">
                 <div class="mega-menu__close-row">
                     @* Xnix/Line/Cross (node 898:15129) — path exported from Figma at 28×28,
                        recoloured with currentColor like the other Xnix icons in _Nav.cshtml. *@

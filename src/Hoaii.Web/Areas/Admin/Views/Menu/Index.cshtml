@@ -1,6 +1,7 @@
 @using Hoaii.Domain.Entities
 @using Hoaii.Web.Services
 @using Hoaii.Web.Areas.Admin.Controllers
+@using Hoaii.Web.Areas.Admin.Models
 @{
     ViewData["Title"] = "Menu điều hướng";
     var textFields = ViewBag.TextFields as IReadOnlyList<PageContentKeys.Field> ?? new List<PageContentKeys.Field>();
@@ -17,6 +18,7 @@
     var collectionOptions = ViewBag.CollectionOptions as List<Collection> ?? [];
     var categoryGroups = ViewBag.CategoryGroups as List<CategoryGroup> ?? [];
     var occasionCategories = ViewBag.OccasionCategories as List<Category> ?? [];
+    var menuImages = (IReadOnlyDictionary<string, string>)ViewBag.MenuImages;
 }
 
 @functions {
@@ -99,6 +101,16 @@
                         }
                     </div>
                     <div class="admin-menu-item__curated">
+                        @{
+                            var imageKey = PageContentKeys.MenuImageKey(panelKey);
+                        }
+                        <form method="post" action="/admin/menu/anh-dropdown" class="admin-curated-slot admin-curated-slot--group">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="panelKey" value="@panelKey" />
+                            <partial name="_ImageField" model="@(new ImageFieldModel("Ảnh bên phải dropdown", "imageUrl", "menu-img-" + panelKey, menuImages[imageKey]) { FocalName = "imageFocal", FocalId = "menu-img-fc-" + panelKey, FocalValue = menuImages[PageContentKeys.FocalKeyFor(imageKey)] })" />
+                            <p class="admin-field__hint">Để trống thì web tự lấy ảnh sản phẩm.</p>
+                            <button type="submit" class="admin-btn admin-btn--secondary admin-btn--sm">Lưu ảnh</button>
+                        </form>
                         @if (panelKey == "qua-theo-dip")
                         {
                             <div class="admin-curated-slot admin-curated-slot--group">
@@ -154,6 +166,8 @@
                                     <input type="hidden" name="panelKey" value="@panelKey" />
                                     <input type="hidden" name="kind" value="@col.Kind" />
                                     <input type="hidden" name="sortOrder" value="@col.SortOrder" />
+                                    @* Thiếu ô này thì "Lưu tên" xoá mất bộ sưu tập đã chọn, cột rỗng và web ẩn nó. *@
+                                    <input type="hidden" name="collectionId" value="@col.CollectionId" />
                                     <input type="text" name="title" value="@col.Title" class="admin-curated-slot__title-input" />
                                     <button type="submit" class="admin-btn admin-btn--secondary admin-btn--sm">Lưu tên</button>
                                     <button type="submit" formaction="/admin/menu/cot-tuy-chinh/@col.Id/xoa" formnovalidate class="admin-btn admin-btn--danger admin-btn--sm" data-confirm="Xóa cột &quot;@col.Title&quot;?">Xóa cột</button>
@@ -424,7 +438,10 @@
     </div>
 }
 
+<partial name="_PickerModal" />
+
 @section Scripts {
+    <script src="~/js/admin-imagefield.js" asp-append-version="true"></script>
     <script src="~/js/admin-curated-picker.js" asp-append-version="true"></script>
     <script>
       // Collapse/expand a menu item's dropdown content (note/curated columns/menu con) — mỗi

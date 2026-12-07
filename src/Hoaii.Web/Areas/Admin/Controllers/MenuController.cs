@@ -59,6 +59,7 @@ public class MenuController(HoaiiDbContext db, AdminAuthService auth, Navigation
         ViewBag.Sub = await Db.NavLinks.Where(l => l.Placement == NavPlacement.Sub).OrderBy(l => l.SortOrder).ThenBy(l => l.Id).ToListAsync();
         ViewBag.Columns = await Db.FooterMenuColumns.Include(c => c.Links.OrderBy(l => l.SortOrder)).OrderBy(c => c.SortOrder).ThenBy(c => c.Id).ToListAsync();
         await LoadDestinationOptionsAsync();
+        ViewBag.MenuImages = content.GetForEditing(PageContentKeys.Menu);
 
         ViewBag.CustomColumns = await Db.MegaMenuColumns
             .Include(c => c.Collection)
@@ -179,6 +180,22 @@ public class MenuController(HoaiiDbContext db, AdminAuthService auth, Navigation
     {
         nav.Invalidate();
         Ok(msg);
+    }
+
+    [HttpPost("/admin/menu/anh-dropdown")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> SaveDropdownImage(string panelKey, string? imageUrl, string? imageFocal)
+    {
+        var key = PageContentKeys.MenuImageKey(panelKey ?? "");
+        await content.SaveAsync(PageContentKeys.Menu, new Dictionary<string, string?>
+        {
+            [key] = Clean(imageUrl),
+            [PageContentKeys.FocalKeyFor(key)] = Focal(imageFocal),
+        });
+        auth.Audit("Sửa ảnh dropdown menu", nameof(PageContent), null, panelKey);
+        await Db.SaveChangesAsync();
+        Ok("Đã lưu ảnh dropdown.");
+        return RedirectToAction(nameof(Index));
     }
 
     [HttpPost("/admin/menu/nhan-tin")]

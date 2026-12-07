@@ -22,5 +22,8 @@ public class MegaMenuPanelViewModel
     public required string Title { get; init; }
 
     /// <summary>Product shot filling the right-hand half of the panel (node 923:17080).</summary>
-    public string? ImageUrl { get; init; }
+    public string? ImageUrl { get; set; }
+
+    /// <summary>CSS background-position when the admin picked a focal point.</summary>
+    public string? ImageFocal { get; set; }
 }

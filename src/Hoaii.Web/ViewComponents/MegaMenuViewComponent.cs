@@ -13,7 +13,7 @@ namespace Hoaii.Web.ViewComponents;
 /// Column headings match the Figma copy exactly; the links underneath are real
 /// product/category data rather than the repeated placeholder text Figma used.
 /// </summary>
-public class MegaMenuViewComponent(HoaiiDbContext db) : ViewComponent
+public class MegaMenuViewComponent(HoaiiDbContext db, PageContentService content) : ViewComponent
 {
     private static readonly string[] OccasionSlugs = ["qua-tet", "qua-trung-thu", "qua-tang-theo-dip"];
 
@@ -204,6 +204,18 @@ public class MegaMenuViewComponent(HoaiiDbContext db) : ViewComponent
                     },
                 ],
             });
+        }
+
+        // Ảnh admin chọn ở Admin → Menu thắng ảnh tự lấy từ sản phẩm.
+        foreach (var panel in panels)
+        {
+            var key = PageContentKeys.MenuImageKey(panel.CategoryKey);
+            var chosen = content.Get(PageContentKeys.Menu, key);
+            if (chosen.Length > 0)
+            {
+                panel.ImageUrl = chosen;
+                panel.ImageFocal = FocalPoint.Sanitise(content.Get(PageContentKeys.Menu, PageContentKeys.FocalKeyFor(key)));
+            }
         }
 
         return View(view, panels);

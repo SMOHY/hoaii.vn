@@ -70,9 +70,18 @@ public static class PageContentKeys
     public const string Footer = "footer";
     public const string Contact = "contact";
     public const string Shop = "shop";
+    public const string Menu = "menu";
+
+    /// <summary>Block giữ ảnh bên phải dropdown của một mục menu chính.</summary>
+    public static string MenuImageKey(string panelKey) => "dropdown_image_" + panelKey;
 
     private static readonly IReadOnlyList<Field> Declared =
     [
+        // ---------- Ảnh trong dropdown menu (sửa ở Admin → Menu). Trống = tự lấy ảnh sản phẩm ----------
+        new(Menu, MenuImageKey("qua-tet"), "Ảnh dropdown — Quà tết", "", FieldKind.Image),
+        new(Menu, MenuImageKey("qua-trung-thu"), "Ảnh dropdown — Quà trung thu", "", FieldKind.Image),
+        new(Menu, MenuImageKey("qua-theo-dip"), "Ảnh dropdown — Quà theo dịp", "", FieldKind.Image),
+        new(Menu, MenuImageKey("san-pham-chon-loc"), "Ảnh dropdown — Sản phẩm chọn lọc", "", FieldKind.Image),
         // ---------- Nội dung dùng chung ở trang bán hàng / blog ----------
         new(Shop, "blog_page_heading", "Trang Blog — tiêu đề", "HOÀI MÁCH BẠN", FieldKind.Text),
         new(Shop, "pdp_price_note", "Trang sản phẩm — ghi chú giá", "(Giá chưa bao gồm 8% VAT)", FieldKind.Text),

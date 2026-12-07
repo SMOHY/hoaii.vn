@@ -70,7 +70,9 @@
 
 .pdp-box-options { display: flex; gap: 16px; flex-wrap: wrap; }
 .pdp-box-option {
-  width: 160px; height: 48px; border-radius: var(--radius-sm); padding: 10px;
+  /* min-height chứ không phải height: tên loại hộp dài xuống 2 dòng thì ô phải cao theo. */
+  width: 160px; min-height: 48px; border-radius: var(--radius-sm); padding: 8px 10px;
+  display: flex; align-items: center; justify-content: center; text-align: center;
   background: var(--color-grey-50); border: 1px solid transparent; cursor: pointer;
   font: 500 16px/20px var(--font-body); color: var(--color-text-default);
 }
@@ -121,7 +123,7 @@
   .pdp-title, .pdp-price { font: 500 16px/20px var(--font-body); }
   .pdp-price-note { display: none; }
   .pdp-option-group { margin-top: 16px; gap: 8px; }
-  .pdp-box-option { width: auto; padding: 8px 16px; font: 400 13px/16px var(--font-body); height: auto; }
+  .pdp-box-option { width: auto; padding: 8px 16px; font: 400 13px/16px var(--font-body); min-height: 0; }
   .pdp-qty-share-row { margin-top: 16px; }
   .pdp-qty-stepper__btn { width: 53.3px; height: 40px; border-radius: 6.7px; border-width: 1.67px; }
   .pdp-qty-stepper__value { font-size: 14.3px; }

@@ -49,6 +49,7 @@
                product regardless of what it actually comes in. That told shoppers the wrong
                thing, so the variants are listed by their real names until the schema can carry
                a colour. See the step-13 report. *@
+            @* Ẩn theo yêu cầu khách (12/2026): thẻ chỉ hiện tên + giá, option chọn ở trang sản phẩm.
             @if (Model.VariantNames.Count > 1)
             {
                 <ul class="product-card__variants">
@@ -58,6 +59,7 @@
                     }
                 </ul>
             }
+            *@
         }
     </div>
 </article>
